@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoC Scacchi - Gioca contro il computer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div>
+                <h1>PoC Scacchi</h1>
+                <p>Gioca una partita completa contro il computer direttamente nel browser.</p>
+            </div>
+            <div class="status-pill" id="gameStatus">Inizializzazione...</div>
+        </header>
+
+        <main class="layout">
+            <section class="board-panel">
+                <div class="board-toolbar">
+                    <div class="toolbar-group">
+                        <label for="playerColor">Colore giocatore</label>
+                        <select id="playerColor">
+                            <option value="w">Bianco</option>
+                            <option value="b">Nero</option>
+                        </select>
+                    </div>
+
+                    <div class="toolbar-group">
+                        <label for="difficulty">Difficoltà</label>
+                        <select id="difficulty">
+                            <option value="easy">Facile</option>
+                            <option value="medium" selected>Medio</option>
+                            <option value="hard">Difficile</option>
+                        </select>
+                    </div>
+
+                    <div class="toolbar-group toolbar-actions">
+                        <button id="newGameBtn">Nuova partita</button>
+                        <button id="saveBtn">Salva</button>
+                        <button id="loadBtn">Carica ultimo salvataggio</button>
+                    </div>
+                </div>
+
+                <div class="board-meta">
+                    <div><span class="meta-label">Turno</span><span id="turnLabel">-</span></div>
+                    <div><span class="meta-label">Utente</span><span id="playerLabel">-</span></div>
+                    <div><span class="meta-label">AI</span><span id="aiLabel">-</span></div>
+                    <div><span class="meta-label">Scacco</span><span id="checkLabel">No</span></div>
+                </div>
+
+                <div class="board-wrapper">
+                    <div id="board" class="board" aria-label="Scacchiera" role="grid"></div>
+                </div>
+
+                <div class="board-footer">
+                    <p id="messageArea">Seleziona un pezzo per vedere le mosse legali.</p>
+                    <div class="save-load-inline">
+                        <button id="exportBtn">Esporta JSON</button>
+                        <label class="file-input-label" for="importInput">Importa JSON</label>
+                        <input id="importInput" type="file" accept="application/json">
+                    </div>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="panel">
+                    <h2>Dettagli partita</h2>
+                    <div class="detail-list">
+                        <div><span>Stato</span><strong id="stateLabel">-</strong></div>
+                        <div><span>Ultima mossa</span><strong id="lastMoveLabel">-</strong></div>
+                        <div><span>Mezza mossa</span><strong id="halfmoveLabel">0</strong></div>
+                        <div><span>Mossa n.</span><strong id="fullmoveLabel">1</strong></div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h2>Cronologia mosse</h2>
+                    <ol id="moveHistory" class="move-history"></ol>
+                </section>
+
+                <section class="panel">
+                    <h2>Note PoC</h2>
+                    <ul class="notes">
+                        <li>Mosse legali evidenziate al click.</li>
+                        <li>AI con ricerca minimax e livelli di profondità.</li>
+                        <li>Supporto a scacco, scacco matto, stallo, arrocco, en passant e promozione automatica a donna.</li>
+                        <li>Salvataggio in localStorage ed export/import JSON.</li>
+                    </ul>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <script src="js/chess-engine.js"></script>
+    <script src="js/chess-ai.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
