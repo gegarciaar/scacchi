@@ -1,5 +1,5 @@
 const PIECE_ICONS = {
-    wp: '♙', wn: '♘', wb: '♗', wr: '♖', wq: '♕', wk: '♔',
+    wp: '♟', wn: '♞', wb: '♝', wr: '♜', wq: '♛', wk: '♚',
     bp: '♟', bn: '♞', bb: '♝', br: '♜', bq: '♛', bk: '♚'
 };
 
