@@ -244,8 +244,9 @@ select {
 }
 
 .white-piece {
-    color: #fff8e7;
-    text-shadow: 0 1px 0 rgba(15, 23, 42, 0.7), 0 0 10px rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 8px rgba(255, 255, 255, 0.5);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
 }
 
 .black-piece {
